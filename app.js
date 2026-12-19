@@ -76,3 +76,46 @@ async function addFiles(files,kind){
     }catch(e){alert('Upload failed: '+e.message)}}
   if(Cloud.enabled){try{await Cloud.save({photos,songs})}catch(e){alert('Could not save changes')}}}
 if(Cloud.enabled){document.body.classList.add('cloud');Cloud.startEdit().then(ok=>{if(ok)document.body.classList.add('edit')})}
+
+/* ---- Breakout Hearts: tap the kitty on the menu ---- */
+(function(){
+const cv=$('#cv'),x=cv.getContext('2d'),msg=$('#gmsg'),EM=['❤️','🧡','💛','💚','💙','💜'];
+let W,H,pad,ball,bricks=[],lives=0,score=0,run=false,raf=0;const keys={};
+function ui(){$('#gs').textContent=score+' pts';$('#gl').textContent='❤️'.repeat(lives)}
+function serve(){ball={r:W*.03,x:W/2,y:pad.y-W*.03-4,vx:W*.0075*(Math.random()<.5?-1:1),vy:-W*.011}}
+function reset(){
+  const w=Math.min(360,innerWidth*.92,innerHeight*.74*360/520);
+  W=cv.width=Math.round(w);H=cv.height=Math.round(w*520/360);cv.style.width=W+'px';cv.style.height=H+'px';
+  pad={w:W*.28,h:12,x:W*.36,y:H-40};serve();bricks=[];
+  const cw=(W-20)/6,ch=H*.07;
+  for(let r=0;r<5;r++)for(let c=0;c<6;c++)bricks.push({x:10+c*cw,y:50+r*ch,w:cw,h:ch,e:EM[r%6],a:true});
+  lives=5;score=0;ui()}
+function say(t,s){msg.innerHTML='<div style="font-size:44px">'+t+'</div><div>'+s+'</div>';msg.style.display='flex'}
+function draw(){
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#fff5f5');g.addColorStop(1,'#fce7f3');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.textAlign='center';x.textBaseline='middle';
+  bricks.forEach(b=>{if(!b.a)return;x.font=Math.round(b.h*.72)+'px serif';x.fillText(b.e,b.x+b.w/2,b.y+b.h/2)});
+  x.fillStyle='#fb7185';x.beginPath();if(x.roundRect)x.roundRect(pad.x,pad.y,pad.w,pad.h,6);else x.rect(pad.x,pad.y,pad.w,pad.h);x.fill();
+  x.font=Math.round(ball.r*2.6)+'px serif';x.fillText('😺',ball.x,ball.y)}
+function step(){
+  if(keys.ArrowLeft)pad.x-=W*.022;if(keys.ArrowRight)pad.x+=W*.022;
+  pad.x=Math.max(0,Math.min(W-pad.w,pad.x));
+  ball.x+=ball.vx;ball.y+=ball.vy;
+  if(ball.x<ball.r){ball.x=ball.r;ball.vx=Math.abs(ball.vx)}
+  if(ball.x>W-ball.r){ball.x=W-ball.r;ball.vx=-Math.abs(ball.vx)}
+  if(ball.y<ball.r){ball.y=ball.r;ball.vy=Math.abs(ball.vy)}
+  if(ball.vy>0&&ball.y+ball.r>=pad.y&&ball.y<=pad.y+pad.h&&ball.x>=pad.x-ball.r&&ball.x<=pad.x+pad.w+ball.r){
+    ball.y=pad.y-ball.r;ball.vy=-Math.abs(ball.vy);ball.vx=(ball.x-(pad.x+pad.w/2))/(pad.w/2)*W*.011;tick(500)}
+  for(const b of bricks){if(!b.a)continue;
+    const dx=Math.abs(ball.x-(b.x+b.w/2))-b.w/2,dy=Math.abs(ball.y-(b.y+b.h/2))-b.h/2;
+    if(dx<ball.r&&dy<ball.r){b.a=false;if(dx>dy)ball.vx*=-1;else ball.vy*=-1;score+=100;ui();tick(880);break}}
+  if(ball.y-ball.r>H){lives--;ui();tick(300);if(lives<=0){run=false;say('💔','Game over — tap to try again')}else serve()}
+  else if(bricks.every(b=>!b.a)){run=false;say('🏆','You won! Tap to play again')}}
+function loop(){if(!run)return;step();draw();if(run)raf=requestAnimationFrame(loop)}
+msg.onpointerdown=()=>{if(run)return;if(lives<=0||bricks.every(b=>!b.a))reset();msg.style.display='none';run=true;raf=requestAnimationFrame(loop)};
+cv.onpointermove=e=>{const r=cv.getBoundingClientRect();pad.x=Math.max(0,Math.min(W-pad.w,(e.clientX-r.left)*(W/r.width)-pad.w/2))};
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){keys[e.key]=true;if($('#game').classList.contains('on'))e.preventDefault()}});
+window.addEventListener('keyup',e=>{keys[e.key]=false});
+$('#cat').onclick=()=>{tick(520);go('game');reset();draw();say('😺','Tap to start · drag to move')};
+new MutationObserver(()=>{if(!$('#game').classList.contains('on')){run=false;cancelAnimationFrame(raf)}}).observe($('#game'),{attributes:true,attributeFilter:['class']});
+})();

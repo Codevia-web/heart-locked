@@ -45,7 +45,10 @@ box-shadow:inset 3px 3px 6px rgba(255,255,255,.9),inset -3px -3px 6px rgba(90,62
 /* menu */
 #menu{display:none}
 #menu.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
-.kitty{font-size:56px;animation:bob 1.8s ease-in-out infinite}
+.kitty{font-size:64px;position:relative;line-height:1;animation:bob 1.8s ease-in-out infinite}
+.yarn{position:absolute;right:-38px;bottom:2px;font-size:30px;animation:hop 1s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-24px) rotate(180deg)}}
+.catnote{margin-top:-18px;font-size:13px;color:#a6a09b}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .tiles{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;width:100%;max-width:620px;padding:0 16px}
 .tile{width:min(30%,150px);min-width:96px;aspect-ratio:1;border-radius:24px;border:1px solid;display:grid;place-items:center;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);transition:transform .2s}
@@ -91,3 +94,9 @@ box-shadow:6px 6px 14px rgba(90,62,43,.18),-6px -6px 14px rgba(255,255,255,.9);b
 .ctl .pp{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.4);box-shadow:6px 6px 12px rgba(90,62,43,.18),-6px -6px 12px rgba(255,255,255,.95);font-size:22px}
 
 body.cloud:not(.edit) .add,body.cloud:not(.edit) .bar{display:none}
+
+#game.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.gbar{width:min(360px,92vw);display:flex;justify-content:space-between;font-weight:600;color:#be123c;font-size:14px}
+.gwrap{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(251,113,133,.25);box-shadow:0 8px 32px rgba(220,38,85,.1)}
+#cv{display:block;touch-action:none;cursor:ew-resize}
+#gmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,245,245,.9);color:#be123c;text-align:center;font-weight:600;padding:20px;cursor:pointer}
