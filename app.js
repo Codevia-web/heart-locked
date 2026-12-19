@@ -20,7 +20,7 @@ function press(k){if(state!=='ask')return;tick(k==='⌫'?420:660);
     $('#dots').style.display='none';pad.style.display='none';heart.classList.remove('up');heart.classList.add('go');
     setTimeout(()=>heart.classList.add('crack'),1500);
     setTimeout(()=>heart.classList.add('fall'),2200);
-    setTimeout(()=>{$('#open').style.display='block'},3600);
+    setTimeout(()=>{heart.style.display='none';$('#open').style.display='block'},3600);
   }else{const d=$('#dots');d.classList.add('bad');setTimeout(()=>{d.classList.remove('bad');code='';paint();state='ask'},450)}})}
 $('#open').onclick=()=>{tick(740);go('menu')};
 

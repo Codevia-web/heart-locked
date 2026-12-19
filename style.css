@@ -36,7 +36,7 @@ transition:top 1.4s cubic-bezier(.3,.7,.2,1),transform 1.4s;filter:drop-shadow(0
 #pad button{width:64px;height:64px;border-radius:50%;background:rgba(245,245,245,.8);font-size:22px;color:#262626;transition:background .15s}
 #pad button:active{background:rgba(229,229,229,.7)}
 #pad .del{background:none;color:#a1a1a1;font-size:18px}
-#open{position:absolute;left:50%;top:50%;margin:-56px 0 0 -56px;width:112px;height:112px;border-radius:50%;display:none;font-size:24px;color:#ff6568;
+#open{z-index:5;position:absolute;left:50%;top:50%;margin:-56px 0 0 -56px;width:112px;height:112px;border-radius:50%;display:none;font-size:24px;color:#ff6568;
 background:linear-gradient(135deg,#fbfaf7,#ebdcd0);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both,breath 3s ease-in-out infinite alternate;
 box-shadow:inset 3px 3px 6px rgba(255,255,255,.9),inset -3px -3px 6px rgba(90,62,43,.15)}
 @keyframes pop{from{transform:scale(0);opacity:0}}
