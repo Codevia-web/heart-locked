@@ -10,6 +10,6 @@ window.GIFT_CONFIG={
   passcode:"0000",
   letter:"From the very moment you walked into my life, everything changed for the better.\n\nThank you for being the beautiful soul that you are.",
   sign:"Always yours, Your love",
-  photos:[],   // e.g. "images/image1.jpg"
-  songs:[]     // e.g. {title:"My song",artist:"Me",file:"music/song1.mp3"}
+  photos:[],   // e.g. "photo1.jpg" (file uploaded next to index.html)
+  songs:[]     // e.g. {title:"My song",artist:"Me",file:"song1.mp3"}
 };
