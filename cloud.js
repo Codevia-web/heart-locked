@@ -7,6 +7,8 @@
   const sb=on?window.supabase.createClient(C.supabaseUrl,C.supabaseKey):null;
   const Cloud={
     enabled:on,slug,sb,edit:'',admin:'',
+    /* first photo of the site, shown before unlocking (needs schema-v4.sql; returns null without it) */
+    cover:()=>sb.rpc('heart_cover',{p_slug:slug}).then(r=>r.error?null:r.data),
     unlock:code=>sb.rpc('heart_unlock',{p_slug:slug,p_code:code}).then(r=>r.error?null:r.data),
     /* upload through a one-time signed URL; needs the edit password */
     async upload(file){

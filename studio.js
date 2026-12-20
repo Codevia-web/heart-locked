@@ -46,15 +46,16 @@
       <label>Signature</label><input id="sn" value="${esc(r.sign)}">
       <label>New gift code (4 digits — leave empty to keep it)</label><input id="pc" inputmode="numeric" maxlength="4">
       <label>New edit password (6+ characters — leave empty to keep it)</label><input id="ne" type="password" autocomplete="new-password">
-      <label>Photos</label><div id="ph" class="grid"></div>
+      <label>Photos — tap ★ to pick the cover (shown on the lock screen and in the music wheel)</label><div id="ph" class="grid"></div>
       <label class="btn ghost sm">+ Add photos<input type="file" id="fp" accept="image/*" multiple hidden></label>
       <label>Songs</label><div id="sg"></div>
       <label class="btn ghost sm">+ Add songs<input type="file" id="fs" accept="audio/*" multiple hidden></label>
       <div class="row"><button class="btn" id="sv">Save</button></div>`,'edit mode');
     const draw=()=>{
-      $('#ph').innerHTML=photos.map((u,i)=>`<div class="th"><img src="${esc(u)}" alt=""><button data-p="${i}" aria-label="Remove">×</button></div>`).join('')||'<em class="mut">No photos yet</em>';
+      $('#ph').innerHTML=photos.map((u,i)=>`<div class="th${i?'':' cv'}"><img src="${esc(u)}" alt=""><button data-p="${i}" aria-label="Remove">×</button>${i?`<button class="mk" data-m="${i}" aria-label="Use as cover photo">★</button>`:''}</div>`).join('')||'<em class="mut">No photos yet</em>';
       $('#sg').innerHTML=songs.map((s,i)=>`<div class="sr"><input data-t="${i}" value="${esc(s.title)}"><button data-s="${i}" aria-label="Remove">×</button></div>`).join('')||'<em class="mut">No songs yet</em>';
       $$('[data-p]').forEach(b=>b.onclick=()=>{photos.splice(+b.dataset.p,1);draw()});
+      $$('[data-m]').forEach(b=>b.onclick=()=>{const p=photos.splice(+b.dataset.m,1)[0];photos.unshift(p);draw()});
       $$('[data-s]').forEach(b=>b.onclick=()=>{songs.splice(+b.dataset.s,1);draw()});
       $$('[data-t]').forEach(i=>i.oninput=()=>{songs[+i.dataset.t].title=i.value});
     };

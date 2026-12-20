@@ -9,6 +9,11 @@ window.GIFT_CONFIG={
   /* Optional: your own cat picture/GIF (put the file next to index.html), e.g. "cat.gif". Empty = drawn cat. */
   catImage:"",
 
+  /* Optional: a photo of you two (file next to index.html), e.g. "us.jpg".
+     Shown next to the code dots and in the middle of the music wheel.
+     In cloud mode each site uses ITS OWN first photo instead; this one is only the fallback. */
+  couplePhoto:"",
+
   /* Local mode only */
   passcode:"0000",
   letter:"From the very moment you walked into my life, everything changed for the better.\n\nThank you for being the beautiful soul that you are.",
