@@ -115,3 +115,22 @@ body.cloud:not(.edit) .add,body.cloud:not(.edit) .bar{display:none}
 @keyframes swat{0%,55%,100%{transform:translate(0,0)}68%{transform:translate(16px,-8px)}}
 .ball{transform-origin:center;animation:roll 1.6s ease-in-out infinite}
 @keyframes roll{0%,62%{transform:translateX(0) rotate(0)}78%{transform:translateX(18px) rotate(220deg)}100%{transform:translateX(0) rotate(0)}}
+
+.mark{pointer-events:auto;color:inherit;text-decoration:none}
+#studio.on{display:block;overflow-y:auto}
+.st{max-width:460px;margin:0 auto;padding:28px 20px 80px;font-size:15px}
+.sth{display:flex;justify-content:space-between;gap:8px;color:#be123c;margin-bottom:22px;font-size:14px}
+.st h2{font-weight:600;margin-bottom:14px}.st h3{margin:26px 0 10px;font-weight:600}
+.st input,.st textarea{width:100%;padding:12px 14px;margin:6px 0 12px;border:1px solid rgba(90,62,43,.18);border-radius:14px;background:rgba(255,255,255,.65);font:inherit;color:inherit;user-select:text;-webkit-user-select:text}
+.st label{display:block;margin-top:8px;font-size:13px;color:#79716b}
+.st label.btn{display:inline-block;margin:8px 0 14px;width:auto}
+.btn{display:inline-block;padding:11px 24px;border-radius:999px;background:#ef6262;color:#fff;font:inherit;text-decoration:none;box-shadow:3px 3px 8px rgba(90,62,43,.18)}
+.btn.ghost{background:rgba(255,255,255,.6);color:#57534d}.btn.sm{padding:7px 16px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.lnk{background:none;color:#79716b;text-decoration:underline;display:inline-block;margin:14px 0;font:inherit}
+.card{padding:14px 16px;margin:10px 0;border-radius:18px;background:rgba(255,255,255,.55)}
+.mut{color:#a6a09b}.grid{display:flex;gap:8px;flex-wrap:wrap}
+.th{position:relative;width:84px;height:84px}.th img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.th button,.sr button{width:24px;height:24px;border-radius:50%;background:#ef6262;color:#fff;line-height:1}
+.th button{position:absolute;top:-6px;right:-6px}.sr{display:flex;gap:8px;align-items:center}
+#sm.ok{color:#15803d}#sm.bad{color:#be123c}#sm{margin-top:14px;min-height:1.4em;font-size:14px}

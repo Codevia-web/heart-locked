@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="mark">made with love</div>
+<a class="mark" href="#studio">made with love</a>
 
 <!-- LOCK -->
 <section class="screen on" id="lock">
@@ -87,6 +87,9 @@
   <div class="empty" id="semp">No songs yet — add some to spin the wheel.</div>
 </section>
 
+<!-- STUDIO -->
+<section class="screen" id="studio"></section>
+
 <!-- GAME -->
 <section class="screen" id="game">
   <button class="back" data-go="menu">← Back</button>
@@ -94,8 +97,10 @@
   <div class="gwrap"><canvas id="cv"></canvas><div id="gmsg"></div></div>
 </section>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="cloud.js"></script>
 <script src="app.js"></script>
+<script src="studio.js"></script>
 </body>
 </html>

@@ -75,7 +75,7 @@ async function addFiles(files,kind){
       if(kind==='photo')photos.push(url);else songs.push({title:f.name.replace(/\.[^.]+$/,''),artist:'',file:url});
     }catch(e){alert('Upload failed: '+e.message)}}
   if(Cloud.enabled){try{await Cloud.save({photos,songs})}catch(e){alert('Could not save changes')}}}
-if(Cloud.enabled){document.body.classList.add('cloud');Cloud.startEdit().then(ok=>{if(ok)document.body.classList.add('edit')})}
+if(Cloud.enabled)document.body.classList.add('cloud');
 
 /* ---- Breakout Hearts: tap the kitty on the menu ---- */
 (function(){

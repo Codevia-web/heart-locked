@@ -3,8 +3,8 @@ window.GIFT_CONFIG={
   /* Cloud mode (Supabase): content + passcode live in the database.
      Leave supabaseUrl empty to run fully local with the values below. */
   supabaseUrl:"https://yrwmutsqragrziefbgqo.supabase.co",
-  supabaseKey:"sb_publishable_MocFldnJickp0QdNT_UNlg_1t8VSsrJ",
-  slug:"demo",
+  supabaseKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlyd211dHNxcmFncnppZWZiZ3FvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTQ4OTAsImV4cCI6MjExMzAzMDg5MH0.b9qWyzZbHuaD9gdRm9CxiMb9xByQrxQx_FrHCstb_NQ",
+  slug:"demo",   // default site when the link has no ?s=name
 
   /* Optional: your own cat picture/GIF (put the file next to index.html), e.g. "cat.gif". Empty = drawn cat. */
   catImage:"",
