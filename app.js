@@ -55,7 +55,7 @@ function drawWheel(){paintCover();const w=$('#wheel');w.innerHTML='';$('#semp').
     b.className='song'+(i===cur?' on':'');b.textContent=s.title;b.style.transform='rotate('+a+'deg) translateX('+R+'px) rotate('+-a+'deg)';
     b.onclick=()=>{if(!moved)play(i)};w.appendChild(b)})}
 function play(i){cur=i;const s=songs[i];au.src=s.file;au.play().catch(()=>{});playing=true;
-  $('#card').style.display='block';$('#st').textContent=s.title;$('#sa').textContent=s.artist||'';$('#pp').textContent='❚❚';drawWheel()}
+  $('#card').style.display='block';$('#st').textContent=s.title;$('#sa').textContent=s.artist||'';$('#pp').textContent='❚❚';if($('#music').classList.contains('on'))drawWheel()}
 let drag=false,lx=0,moved=false;const wheel=$('#wheel');
 wheel.onpointerdown=e=>{drag=true;lx=e.clientX;moved=false};
 window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;if(Math.abs(dx)>2)moved=true;lx=e.clientX;rot+=dx*.5;
@@ -68,7 +68,7 @@ au.ontimeupdate=()=>{if(au.duration)$('#seek').value=au.currentTime/au.duration*
 au.onended=()=>$('#next').click();
 $('#seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};
 $('#sin').onchange=e=>{const fl=[...e.target.files];e.target.value='';addFiles(fl,'song').then(drawWheel)};
-new MutationObserver(()=>{if($('#music').classList.contains('on'))drawWheel();else{au.pause();playing=false;$('#pp').textContent='▶'}}).observe($('#music'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if($('#music').classList.contains('on')){drawWheel();$('#pp').textContent=playing?'❚❚':'▶'}}).observe($('#music'),{attributes:true,attributeFilter:['class']});
 
 /* ---- content + cloud ---- */
 async function verify(c){
