@@ -192,3 +192,9 @@ box-shadow:0 8px 22px rgba(90,62,43,.3);pointer-events:none;display:grid;place-i
 .th.cv img{outline:3px solid #f5b94c;outline-offset:1px}
 .th .mk{top:auto;right:auto;bottom:-6px;left:-6px;background:#f5b94c}
 .th button{width:28px;height:28px}
+
+/* ===== letter scrolls when long; back button readable over content ===== */
+#letter.on{display:flex;flex-direction:column;place-items:normal;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:72px 24px calc(48px + env(safe-area-inset-bottom))}
+#letter.on>#env-wrap,#letter.on>#paper{margin:auto}
+#paper{overflow-wrap:anywhere}
+.back{background:rgba(250,236,200,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:8px 16px;margin:0}

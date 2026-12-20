@@ -108,7 +108,7 @@
       <input id="ne" placeholder="edit password for the customer (6+ chars)">
       <button class="btn" id="mk">Create</button>`,'admin');
     const reload=async(m)=>{const r=await sb.rpc('heart_admin_list',{p_admin:Cloud.admin});adminView(r.data||[]);if(m)msg(m)};
-    $$('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(base+b.dataset.c).then(()=>msg('Link copied ✓')));
+    $$('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(base+'?s='+b.dataset.c).then(()=>msg('Link copied ✓')));
     $$('[data-d]').forEach(b=>b.onclick=async()=>{
       if(!confirm('Delete '+b.dataset.d+' for good?'))return;
       const r=await sb.rpc('heart_admin_delete',{p_admin:Cloud.admin,p_slug:b.dataset.d});
@@ -124,7 +124,7 @@
       if(!/^[a-z0-9][a-z0-9-]{1,38}$/.test(s))return msg('Name: 2–39 letters, numbers or dashes',1);
       const r=await sb.rpc('heart_admin_create',{p_admin:Cloud.admin,p_slug:s,p_code:c,p_edit:e,p_letter:'Write your letter here…',p_sign:'Always yours'});
       r.error?msg(/duplicate|unique/i.test(r.error.message)?'That name is taken':r.error.message,1)
-             :reload('Created ✓  Link: '+base+s+'  |  gift code: '+c+'  |  edit password: '+e);
+             :reload('Created ✓  Link: '+base+'?s='+s+'  |  gift code: '+c+'  |  edit password: '+e);
     };
   }
 
