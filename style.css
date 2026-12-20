@@ -100,3 +100,18 @@ body.cloud:not(.edit) .add,body.cloud:not(.edit) .bar{display:none}
 .gwrap{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(251,113,133,.25);box-shadow:0 8px 32px rgba(220,38,85,.1)}
 #cv{display:block;touch-action:none;cursor:ew-resize}
 #gmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,245,245,.9);color:#be123c;text-align:center;font-weight:600;padding:20px;cursor:pointer}
+
+.kitty{animation:none;display:block;width:150px;font-size:0}
+.kitty svg{width:150px;height:auto;overflow:visible;display:block}
+.kitty img{width:150px;display:block}
+.kitty .tail,.kitty .blink,.kitty .paw,.kitty .ball,.kitty .head{transform-box:fill-box}
+.tail{transform-origin:10% 90%;animation:wag 1.4s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+.blink{transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.head{transform-origin:50% 90%;animation:nod 3s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(2.5deg)}}
+.paw{animation:swat 1.6s ease-in-out infinite}
+@keyframes swat{0%,55%,100%{transform:translate(0,0)}68%{transform:translate(16px,-8px)}}
+.ball{transform-origin:center;animation:roll 1.6s ease-in-out infinite}
+@keyframes roll{0%,62%{transform:translateX(0) rotate(0)}78%{transform:translateX(18px) rotate(220deg)}100%{transform:translateX(0) rotate(0)}}

@@ -81,6 +81,16 @@ if(Cloud.enabled){document.body.classList.add('cloud');Cloud.startEdit().then(ok
 (function(){
 const cv=$('#cv'),x=cv.getContext('2d'),msg=$('#gmsg'),EM=['❤️','🧡','💛','💚','💙','💜'];
 let W,H,pad,ball,bricks=[],lives=0,score=0,run=false,raf=0;const keys={};
+const IMG=CONFIG.catImage?Object.assign(new Image(),{src:CONFIG.catImage}):null;
+function catFace(cx,cy,r){
+  x.fillStyle='#f2b27a';
+  x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+  x.beginPath();x.moveTo(cx-r*.95,cy-r*.15);x.lineTo(cx-r*.7,cy-r*1.35);x.lineTo(cx-r*.05,cy-r*.85);x.fill();
+  x.beginPath();x.moveTo(cx+r*.95,cy-r*.15);x.lineTo(cx+r*.7,cy-r*1.35);x.lineTo(cx+r*.05,cy-r*.85);x.fill();
+  x.fillStyle='#3b2a20';
+  x.beginPath();x.arc(cx-r*.38,cy-r*.1,r*.14,0,7);x.fill();
+  x.beginPath();x.arc(cx+r*.38,cy-r*.1,r*.14,0,7);x.fill();
+  x.fillStyle='#e76f7a';x.beginPath();x.arc(cx,cy+r*.22,r*.13,0,7);x.fill()}
 function ui(){$('#gs').textContent=score+' pts';$('#gl').textContent='❤️'.repeat(lives)}
 function serve(){ball={r:W*.03,x:W/2,y:pad.y-W*.03-4,vx:W*.0075*(Math.random()<.5?-1:1),vy:-W*.011}}
 function reset(){
@@ -96,7 +106,8 @@ function draw(){
   x.textAlign='center';x.textBaseline='middle';
   bricks.forEach(b=>{if(!b.a)return;x.font=Math.round(b.h*.72)+'px serif';x.fillText(b.e,b.x+b.w/2,b.y+b.h/2)});
   x.fillStyle='#fb7185';x.beginPath();if(x.roundRect)x.roundRect(pad.x,pad.y,pad.w,pad.h,6);else x.rect(pad.x,pad.y,pad.w,pad.h);x.fill();
-  x.font=Math.round(ball.r*2.6)+'px serif';x.fillText('😺',ball.x,ball.y)}
+  const R=ball.r*1.25;
+  if(IMG&&IMG.complete&&IMG.naturalWidth){x.save();x.beginPath();x.arc(ball.x,ball.y,R,0,7);x.clip();x.drawImage(IMG,ball.x-R,ball.y-R,R*2,R*2);x.restore()}else catFace(ball.x,ball.y,R)}
 function step(){
   if(keys.ArrowLeft)pad.x-=W*.022;if(keys.ArrowRight)pad.x+=W*.022;
   pad.x=Math.max(0,Math.min(W-pad.w,pad.x));
@@ -119,3 +130,5 @@ window.addEventListener('keyup',e=>{keys[e.key]=false});
 $('#cat').onclick=()=>{tick(520);go('game');reset();draw();say('😺','Tap to start · drag to move')};
 new MutationObserver(()=>{if(!$('#game').classList.contains('on')){run=false;cancelAnimationFrame(raf)}}).observe($('#game'),{attributes:true,attributeFilter:['class']});
 })();
+
+if(CONFIG.catImage){const b=$('#cat');if(b)b.innerHTML='<img src="'+CONFIG.catImage+'" alt="kitty">'}
