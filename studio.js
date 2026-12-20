@@ -49,7 +49,7 @@
       <label>Photos — tap ★ to pick the cover (shown on the lock screen and in the music wheel)</label><div id="ph" class="grid"></div>
       <label class="btn ghost sm">+ Add photos<input type="file" id="fp" accept="image/*" multiple hidden></label>
       <label>Songs</label><div id="sg"></div>
-      <label class="btn ghost sm">+ Add songs<input type="file" id="fs" accept="audio/*" multiple hidden></label>
+      <label class="btn ghost sm">+ Add songs<input type="file" id="fs" accept="audio/*,.mp3,.mpeg,.mpg,.mpga,.m4a,.aac,.wav,.ogg,.oga,.weba" multiple hidden></label>
       <div class="row"><button class="btn" id="sv">Save</button></div>`,'edit mode');
     const draw=()=>{
       $('#ph').innerHTML=photos.map((u,i)=>`<div class="th${i?'':' cv'}"><img src="${esc(u)}" alt=""><button data-p="${i}" aria-label="Remove">×</button>${i?`<button class="mk" data-m="${i}" aria-label="Use as cover photo">★</button>`:''}</div>`).join('')||'<em class="mut">No photos yet</em>';
