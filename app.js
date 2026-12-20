@@ -8,21 +8,25 @@ $$('[data-go]').forEach(b=>b.onclick=()=>{tick(520);go(b.dataset.go);if(b.datase
 /* lock */
 const heart=$('#heart'),dots=$$('#dots i');let code='',state='idle';
 const pad=$('#pad');
+/* browsers only allow sound after a tap: the first tap on the heart "unlocks" the player with a silent clip,
+   so the first song can start by itself once the code is right */
+const SIL='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';let unlocked=false;
+function unlock(){if(unlocked)return;unlocked=true;try{au.src=SIL;au.play().catch(()=>{})}catch(e){}}
 [...'123456789','⌫','0',''].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k==='⌫')b.className='del';if(!k)b.style.visibility='hidden';b.onclick=()=>press(k);pad.appendChild(b)});
-heart.onclick=()=>{if(state!=='idle')return;tick();state='ask';heart.classList.add('up');$('#hint').style.display='none';
+heart.onclick=()=>{if(state!=='idle')return;tick();unlock();state='ask';heart.classList.add('up');$('#hint').style.display='none';
   setTimeout(()=>{$('#dots').style.display='flex';pad.style.display='grid'},700)};
 function paint(){dots.forEach((d,i)=>d.classList.toggle('f',i<code.length))}
-function press(k){if(state!=='ask')return;tick(k==='⌫'?420:660);
+function press(k){if(state!=='ask')return;unlock();tick(k==='⌫'?420:660);
   if(k==='⌫'){code=code.slice(0,-1);return paint()}
   if(code.length>=4)return;code+=k;paint();
   if(code.length<4)return;
-  state='wait';verify(code).then(ok=>{if(ok){state='break';tick(880);setTimeout(()=>tick(1100),150);
+  state='wait';verify(code).then(ok=>{if(ok){state='break';tick(880);if(songs.length)play(0);setTimeout(()=>tick(1100),150);
     $('#dots').style.display='none';pad.style.display='none';heart.classList.remove('up');heart.classList.add('go');
     setTimeout(()=>heart.classList.add('crack'),1500);
     setTimeout(()=>heart.classList.add('fall'),2200);
     setTimeout(()=>{heart.style.display='none';$('#open').style.display='block'},3600);
   }else{const d=$('#dots');d.classList.add('bad');setTimeout(()=>{d.classList.remove('bad');code='';paint();state='ask'},450)}})}
-$('#open').onclick=()=>{tick(740);go('menu')};
+$('#open').onclick=()=>{tick(740);if(songs.length&&!playing)play(cur<0?0:cur);go('menu')};
 
 /* letter */
 $('#txt').textContent=CONFIG.letter;$('#sign').textContent=CONFIG.sign;
@@ -54,7 +58,7 @@ function drawWheel(){paintCover();const w=$('#wheel');w.innerHTML='';$('#semp').
   songs.forEach((s,i)=>{const a=360*i/songs.length+rot,b=document.createElement('button');
     b.className='song'+(i===cur?' on':'');b.textContent=s.title;b.style.transform='rotate('+a+'deg) translateX('+R+'px) rotate('+-a+'deg)';
     b.onclick=()=>{if(!moved)play(i)};w.appendChild(b)})}
-function play(i){cur=i;const s=songs[i];au.src=s.file;au.play().catch(()=>{});playing=true;
+function play(i){cur=i;const s=songs[i];au.src=s.file;playing=true;au.play().catch(()=>{playing=false;$('#pp').textContent='▶'});
   $('#card').style.display='block';$('#st').textContent=s.title;$('#sa').textContent=s.artist||'';$('#pp').textContent='❚❚';if($('#music').classList.contains('on'))drawWheel()}
 let drag=false,lx=0,moved=false;const wheel=$('#wheel');
 wheel.onpointerdown=e=>{drag=true;lx=e.clientX;moved=false};
@@ -65,7 +69,7 @@ $('#pp').onclick=()=>{if(cur<0)return songs.length&&play(0);if(playing){au.pause
 $('#next').onclick=()=>songs.length&&play((cur+1)%songs.length);
 $('#prev').onclick=()=>songs.length&&play((cur-1+songs.length)%songs.length);
 au.ontimeupdate=()=>{if(au.duration)$('#seek').value=au.currentTime/au.duration*100};
-au.onended=()=>$('#next').click();
+au.onended=()=>{if(cur>=0)$('#next').click()};
 $('#seek').oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};
 $('#sin').onchange=e=>{const fl=[...e.target.files];e.target.value='';addFiles(fl,'song').then(drawWheel)};
 new MutationObserver(()=>{if($('#music').classList.contains('on')){drawWheel();$('#pp').textContent=playing?'❚❚':'▶'}}).observe($('#music'),{attributes:true,attributeFilter:['class']});
