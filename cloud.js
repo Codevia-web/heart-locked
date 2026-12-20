@@ -19,7 +19,7 @@
       const r=await sb.functions.invoke('heart-upload',{body:{slug,edit:Cloud.edit,ext}});
       if(r.error)throw new Error('Upload service is not reachable');
       if(!r.data||r.data.error)throw new Error((r.data&&r.data.error)||'Upload failed');
-      const up=await sb.storage.from('heart-media').uploadToSignedUrl(r.data.path,r.data.token,file,{contentType:type});
+      const up=await sb.storage.from('heart-media').uploadToSignedUrl(r.data.path,r.data.token,new File([file],file.name,{type:type||file.type}),{contentType:type});
       if(up.error)throw new Error(up.error.message);
       return r.data.publicUrl;
     }
