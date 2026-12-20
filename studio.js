@@ -11,7 +11,8 @@
 
   async function route(){
     const {data:{session}}=await sb.auth.getSession();
-    session?list():auth();
+    const t=window.__editSlug;window.__editSlug=null;
+    session?(t?edit(t):list()):auth();
   }
   function auth(){
     shell(`<h2>Log in or create an account</h2>
@@ -43,7 +44,7 @@
       <button class="lnk" id="out">Log out</button>`);
     $('#who').textContent=user?user.email:'';
     $$('[data-e]').forEach(b=>b.onclick=()=>edit(b.dataset.e));
-    $$('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(base+'?s='+b.dataset.c).then(()=>msg('Link copied ✓')));
+    $$('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(base+b.dataset.c).then(()=>msg('Link copied ✓')));
     $('#out').onclick=async()=>{await sb.auth.signOut();auth()};
     $('#mk').onclick=async()=>{
       const s=$('#ns').value.trim().toLowerCase(),c=$('#nc').value.trim();
@@ -55,9 +56,9 @@
   }
   async function edit(slug){
     const {data:r,error}=await sb.from('heart_sites').select(COLS).eq('slug',slug).single();
-    if(error)return msg(error.message,1);
+    if(error){await list();return msg(error.message,1)}
     let photos=[...(r.photos||[])],songs=[...(r.songs||[])];
-    const link=base+'?s='+slug;
+    const link=base+slug,prev=base+'?s='+slug;
     shell(`<button class="lnk" id="bk">← All sites</button><h2>${esc(slug)}</h2>
       <div class="card"><small>Share this link:</small><input readonly value="${esc(link)}" onclick="this.select()"></div>
       <label>Letter</label><textarea id="lt" rows="8">${esc(r.letter)}</textarea>
@@ -67,7 +68,7 @@
       <label class="btn ghost sm">+ Add photos<input type="file" id="fp" accept="image/*" multiple hidden></label>
       <label>Songs</label><div id="sg"></div>
       <label class="btn ghost sm">+ Add songs<input type="file" id="fs" accept="audio/*" multiple hidden></label>
-      <div class="row"><button class="btn" id="sv">Save</button><a class="btn ghost" target="_blank" href="${esc(link)}">Preview</a></div>`);
+      <div class="row"><button class="btn" id="sv">Save</button><a class="btn ghost" target="_blank" href="${esc(prev)}">Preview</a></div>`);
     const draw=()=>{
       $('#ph').innerHTML=photos.map((u,i)=>`<div class="th"><img src="${esc(u)}" alt=""><button data-p="${i}" aria-label="Remove">×</button></div>`).join('')||'<em class="mut">No photos yet</em>';
       $('#sg').innerHTML=songs.map((s,i)=>`<div class="sr"><input data-t="${i}" value="${esc(s.title)}"><button data-s="${i}" aria-label="Remove">×</button></div>`).join('')||'<em class="mut">No songs yet</em>';
@@ -93,7 +94,16 @@
     $('#sv').onclick=save;$('#bk').onclick=list;
   }
 
-  function show(){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));root.classList.add('on');route()}
-  if(location.hash==='#studio')show();
+  async function ownerButton(){
+    if(!Cloud.slug||location.hash==='#studio')return;
+    const {data:{session}}=await sb.auth.getSession();if(!session)return;
+    const {data}=await sb.from('heart_sites').select('slug').eq('slug',Cloud.slug).maybeSingle();
+    if(!data)return;
+    const b=document.createElement('button');b.id='editbtn';b.textContent='✎ Edit';
+    b.onclick=()=>{window.__editSlug=Cloud.slug;location.hash='#studio'};
+    document.body.appendChild(b);
+  }
+  function show(){const eb=document.getElementById('editbtn');if(eb)eb.remove();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));root.classList.add('on');route()}
+  if(location.hash==='#studio')show();else ownerButton();
   window.addEventListener('hashchange',()=>{location.hash==='#studio'?show():location.reload()});
 })();

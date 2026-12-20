@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Heart-Locked</title>
+<script>
+/* GitHub Pages serves this file for unknown paths: /repo/ahmed  ->  /repo/?s=ahmed
+   KEEP = number of path parts that belong to the site itself:
+   1 for https://user.github.io/repo/  ,  0 for a custom domain at the root. */
+var KEEP=1;
+var parts=location.pathname.split('/').filter(Boolean);
+var base='/'+parts.slice(0,KEEP).join('/');
+if(base!=='/')base+='/';
+var name=parts[KEEP];
+var ok=name&&/^[a-z0-9][a-z0-9-]{1,38}$/i.test(name);
+location.replace(base+(ok?'?s='+encodeURIComponent(name.toLowerCase()):'')+location.hash);
+</script></head><body></body></html>

@@ -132,3 +132,6 @@ new MutationObserver(()=>{if(!$('#game').classList.contains('on')){run=false;can
 })();
 
 if(CONFIG.catImage){const b=$('#cat');if(b)b.innerHTML='<img src="'+CONFIG.catImage+'" alt="kitty">'}
+
+/* main link without a site name stays closed */
+if(Cloud.enabled&&!Cloud.slug&&location.hash!=='#studio')go('closed');

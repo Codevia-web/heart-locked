@@ -134,3 +134,10 @@ body.cloud:not(.edit) .add,body.cloud:not(.edit) .bar{display:none}
 .th button,.sr button{width:24px;height:24px;border-radius:50%;background:#ef6262;color:#fff;line-height:1}
 .th button{position:absolute;top:-6px;right:-6px}.sr{display:flex;gap:8px;align-items:center}
 #sm.ok{color:#15803d}#sm.bad{color:#be123c}#sm{margin-top:14px;min-height:1.4em;font-size:14px}
+
+#closed.on{display:grid;place-items:center;padding:24px}
+.cwrap{text-align:center;max-width:340px}
+.cheart{width:96px;height:96px;fill:#ef4444;filter:drop-shadow(0 8px 20px rgba(239,68,68,.35));margin:0 auto 18px;display:block}
+.cwrap h1{font-size:22px;font-weight:600;margin-bottom:8px}
+.cwrap p{color:#79716b;margin-bottom:22px;line-height:1.7}
+#editbtn{position:fixed;top:max(16px,env(safe-area-inset-top));right:16px;z-index:40;padding:9px 18px;border-radius:999px;background:#ef6262;color:#fff;font-size:14px;box-shadow:3px 3px 8px rgba(90,62,43,.25)}

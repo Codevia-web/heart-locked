@@ -4,7 +4,7 @@ window.GIFT_CONFIG={
      Leave supabaseUrl empty to run fully local with the values below. */
   supabaseUrl:"https://yrwmutsqragrziefbgqo.supabase.co",
   supabaseKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlyd211dHNxcmFncnppZWZiZ3FvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTQ4OTAsImV4cCI6MjExMzAzMDg5MH0.b9qWyzZbHuaD9gdRm9CxiMb9xByQrxQx_FrHCstb_NQ",
-  slug:"demo",   // default site when the link has no ?s=name
+  slug:"",   // leave empty: the main link stays closed, each site opens with ?s=name (or /name)
 
   /* Optional: your own cat picture/GIF (put the file next to index.html), e.g. "cat.gif". Empty = drawn cat. */
   catImage:"",
