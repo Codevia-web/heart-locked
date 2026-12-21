@@ -49,7 +49,7 @@
       <label>Photos — tap ★ to pick the cover (shown on the lock screen and in the music wheel)</label><div id="ph" class="grid"></div>
       <label class="btn ghost sm">+ Add photos<input type="file" id="fp" accept="image/*" multiple hidden></label>
       <label>Songs</label><div id="sg"></div>
-      <label class="btn ghost sm">+ Add songs<input type="file" id="fs" accept="audio/*,.mp3,.mpeg,.mpg,.mpga,.m4a,.aac,.wav,.ogg,.oga,.weba" multiple hidden></label>
+      <label class="btn ghost sm">+ Add songs<input type="file" id="fs" accept="audio/*,.mp3,.mpeg,.mpg,.mpga,.mp2,.m4a,.m4b,.mp4,.aac,.wav,.ogg,.oga,.opus,.weba,.webm,.flac,.amr,.3ga,.aif,.aiff,.caf,.wma,.mid,.midi" multiple hidden></label>
       <div class="row"><button class="btn" id="sv">Save</button></div>`,'edit mode');
     const draw=()=>{
       $('#ph').innerHTML=photos.map((u,i)=>`<div class="th${i?'':' cv'}"><img src="${esc(u)}" alt=""><button data-p="${i}" aria-label="Remove">×</button>${i?`<button class="mk" data-m="${i}" aria-label="Use as cover photo">★</button>`:''}</div>`).join('')||'<em class="mut">No photos yet</em>';
@@ -75,7 +75,8 @@
     };
     const add=(sel,fn)=>$(sel).onchange=async e=>{
       const fl=[...e.target.files];e.target.value='';msg('Uploading…');
-      try{for(const f of fl)fn(await Cloud.upload(f),f);draw();await save()}catch(x){msg(x.message||'Upload failed',1)}
+      let bad='';for(const f of fl){try{fn(await Cloud.upload(f),f)}catch(x){bad=f.name+': '+(x.message||'Upload failed')}}
+      draw();await save();if(bad)msg(bad,1)
     };
     add('#fp',u=>photos.push(u));
     add('#fs',(u,f)=>songs.push({title:f.name.replace(/\.[^.]+$/,''),artist:'',file:u}));
@@ -108,7 +109,7 @@
       <input id="ne" placeholder="edit password for the customer (6+ chars)">
       <button class="btn" id="mk">Create</button>`,'admin');
     const reload=async(m)=>{const r=await sb.rpc('heart_admin_list',{p_admin:Cloud.admin});adminView(r.data||[]);if(m)msg(m)};
-    $$('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(base+'?s='+b.dataset.c).then(()=>msg('Link copied ✓')));
+    $$('[data-c]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(base+b.dataset.c).then(()=>msg('Link copied ✓')));
     $$('[data-d]').forEach(b=>b.onclick=async()=>{
       if(!confirm('Delete '+b.dataset.d+' for good?'))return;
       const r=await sb.rpc('heart_admin_delete',{p_admin:Cloud.admin,p_slug:b.dataset.d});
@@ -124,7 +125,7 @@
       if(!/^[a-z0-9][a-z0-9-]{1,38}$/.test(s))return msg('Name: 2–39 letters, numbers or dashes',1);
       const r=await sb.rpc('heart_admin_create',{p_admin:Cloud.admin,p_slug:s,p_code:c,p_edit:e,p_letter:'Write your letter here…',p_sign:'Always yours'});
       r.error?msg(/duplicate|unique/i.test(r.error.message)?'That name is taken':r.error.message,1)
-             :reload('Created ✓  Link: '+base+'?s='+s+'  |  gift code: '+c+'  |  edit password: '+e);
+             :reload('Created ✓  Link: '+base+s+'  |  gift code: '+c+'  |  edit password: '+e);
     };
   }
 
